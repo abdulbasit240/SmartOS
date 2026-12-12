@@ -1,4 +1,5 @@
 ![SmartOS Banner](assets/banner.svg)
+
 # SmartOS
 
 ### Intelligent Operating System Simulator and Resource Manager
@@ -7,13 +8,23 @@
 ![Flask](https://img.shields.io/badge/Flask-3.1.3-000000?style=for-the-badge&logo=flask)
 ![Windows](https://img.shields.io/badge/Platform-Windows-0078D4?style=for-the-badge)
 ![Tests](https://img.shields.io/badge/Tests-14%20Passed-22C55E?style=for-the-badge)
-![Version](https://img.shields.io/badge/Version-1.0-6366F1?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-1.0.0-6366F1?style=for-the-badge)
+
+[![SmartOS Automated Tests](https://github.com/abdulbasit240/SmartOS/actions/workflows/tests.yml/badge.svg)](https://github.com/abdulbasit240/SmartOS/actions/workflows/tests.yml)
+![Release](https://img.shields.io/github/v/release/abdulbasit240/SmartOS)
+![Repository Size](https://img.shields.io/github/repo-size/abdulbasit240/SmartOS)
+![Last Commit](https://img.shields.io/github/last-commit/abdulbasit240/SmartOS)
+
+[Latest Release](https://github.com/abdulbasit240/SmartOS/releases/latest) |
+[Automated Tests](https://github.com/abdulbasit240/SmartOS/actions) |
+[Report an Issue](https://github.com/abdulbasit240/SmartOS/issues)
 
 ## Project Overview
 
 SmartOS is an interactive, web-based operating system simulator and resource management application developed using Python and Flask.
 
 The system combines actual Windows resource monitoring with educational simulations of operating system algorithms. It provides a modern dashboard, interactive inputs, performance calculations and practical execution results.
+
 ## Application Preview
 
 ### Live System Dashboard
@@ -55,6 +66,7 @@ The system combines actual Windows resource monitoring with educational simulati
 - Disk scheduling simulation
 - Actual file creation, modification and retrieval
 - Responsive dark-themed interface
+- Automated testing through GitHub Actions
 
 ## Operating System Modules
 
@@ -77,7 +89,7 @@ The system combines actual Windows resource monitoring with educational simulati
 ```mermaid
 flowchart TD
     A[SmartOS Web Interface] --> B[Flask Application]
-    B --> C[OS Simulation Engine]
+    B --> C[OS Laboratory Engine]
     B --> D[Windows Resource Monitor]
     C --> E[Scheduling Algorithms]
     C --> F[Memory and Paging]
@@ -86,8 +98,12 @@ flowchart TD
     C --> I[Synchronization]
     C --> J[Disk Scheduling]
     C --> K[File Management]
+    C --> P[Process Management]
     D --> L[Windows System Resources]
     K --> M[Local File Storage]
+    P --> L
+    H --> L
+    I --> L
 ```
 
 ## Technology Stack
@@ -105,21 +121,48 @@ flowchart TD
 | Threading | Concurrency and synchronization |
 | Pathlib | File management |
 | Unittest | Automated software testing |
+| Git | Version control |
+| GitHub Actions | Continuous Integration |
 
 ## Project Structure
 
 ```text
 SmartOS/
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+├── assets/
+│   ├── logo.svg
+│   └── banner.svg
 ├── modules/
+│   ├── __init__.py
 │   ├── cpu_scheduler.py
-│   ├── process_manager.py
-│   ├── system_monitor.py
+│   ├── deadlock_manager.py
+│   ├── disk_scheduler.py
+│   ├── file_manager.py
+│   ├── ipc_manager.py
 │   ├── lab_engine.py
-│   └── lab_routes.py
+│   ├── lab_routes.py
+│   ├── memory_manager.py
+│   ├── page_replacement.py
+│   ├── process_manager.py
+│   ├── synchronization.py
+│   ├── system_monitor.py
+│   └── thread_manager.py
+├── screenshots/
 ├── static/
 │   ├── css/
+│   │   ├── style.css
+│   │   └── os_modules.css
 │   └── js/
+│       ├── script.js
+│       ├── lab.js
+│       └── os_modules.js
 ├── templates/
+│   ├── index.html
+│   ├── lab.html
+│   ├── navigation.html
+│   └── os_modules.html
 ├── tests/
 │   └── test_algorithms.py
 ├── app.py
@@ -181,7 +224,7 @@ Run the complete automated test suite:
 python -m unittest discover -s tests -p "test_algorithms.py" -v
 ```
 
-### Verified Test Results
+### Verified Local Test Results
 
 | Metric | Result |
 |---|---|
@@ -192,6 +235,57 @@ python -m unittest discover -s tests -p "test_algorithms.py" -v
 | Recorded Execution Time | 2.288 seconds |
 
 All 14 defined automated tests passed successfully on Windows.
+
+### Test Coverage
+
+| Test | Verified Result |
+|---|---|
+| Process Management | Passed |
+| CPU Scheduling | Passed |
+| Thread Management | Passed |
+| Interprocess Communication | Passed |
+| Memory Management | Passed |
+| Page Replacement | Passed |
+| Deadlock Safety | Passed |
+| Deadlock Detection | Passed |
+| Deadlock Prevention | Passed |
+| Synchronization | Passed |
+| Disk Scheduling | Passed |
+| File Management | Passed |
+| Frontend Routes | Passed |
+| API Integration | Passed |
+
+## Continuous Integration
+
+SmartOS uses GitHub Actions to automatically validate the application whenever changes are pushed to the main branch or submitted through pull requests targeting main.
+
+The workflow runs in a Windows environment using Python 3.12.
+
+### CI Workflow
+
+```mermaid
+flowchart LR
+    A[Code Push or Pull Request] --> B[GitHub Actions]
+    B --> C[Windows Runner]
+    C --> D[Setup Python]
+    D --> E[Install Dependencies]
+    E --> F[Execute Automated Tests]
+    F --> G{Tests Passed?}
+    G -->|Yes| H[Successful Build]
+    G -->|No| I[Failed Build]
+```
+
+### Initial CI Execution
+
+| Parameter | Result |
+|---|---|
+| Workflow | SmartOS Automated Tests |
+| Runner | Windows |
+| Branch | main |
+| Workflow Status | Passed |
+| Recorded Execution Time | 25 seconds |
+
+[View GitHub Actions Results](https://github.com/abdulbasit240/SmartOS/actions)
 
 ## Actual Execution vs Simulation
 
@@ -214,8 +308,9 @@ The application does not modify the Windows kernel or its scheduling policies.
 
 - Designed primarily for local Windows execution.
 - Scheduling and memory algorithms operate in a simulated environment.
-- File operations are restricted to the SmartOS storage directory.
+- File operations are designed to remain within the SmartOS storage directory.
 - The application is intended for educational use and local demonstration.
+- Public server deployment requires additional security controls.
 
 ## Future Enhancements
 
@@ -224,8 +319,24 @@ The application does not modify the Windows kernel or its scheduling policies.
 - Exportable performance reports
 - Additional scheduling algorithms
 - Cross-platform compatibility
+- Interactive algorithm comparison dashboard
+
+## Project Release
+
+| Information | Details |
+|---|---|
+| Version | v1.0.0 |
+| Release Type | Initial Release |
+| Platform | Windows |
+| Development Status | Completed |
+| Local Automated Tests | 14/14 Passed |
+| Continuous Integration | Configured |
+
+[Download SmartOS v1.0.0](https://github.com/abdulbasit240/SmartOS/releases/tag/v1.0.0)
 
 ## Developer
+
+<img src="assets/logo.svg" width="80" alt="SmartOS Logo">
 
 **Abdul Basit**
 
@@ -237,4 +348,7 @@ GitHub: [abdulbasit240](https://github.com/abdulbasit240)
 
 ---
 
-**SmartOS v1.0 | Operating System Simulation and Resource Management**
+<p align="center">
+  <b>SmartOS v1.0.0</b><br>
+  Operating System Simulation and Resource Management
+</p>
