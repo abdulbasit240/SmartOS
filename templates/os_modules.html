@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>SmartOS | {{ page_title }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/os_modules.css') }}">
+
+</head>
+
+<body data-module="{{ module }}">
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="logo">S</div>
+
+        <div>
+            <h2>SmartOS</h2>
+            <small>Operating System Simulator</small>
+        </div>
+
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    {% include 'navigation.html' %}
+
+    <div class="sidebar-footer">
+
+        <span class="status-dot"></span>
+
+        Local Environment
+
+        <small>Operating Systems | Fall 2026</small>
+
+    </div>
+
+</aside>
+
+<main class="main-content">
+
+    <header class="topbar">
+
+        <div>
+
+            <span class="eyebrow">
+                SMARTOS / OS LABORATORY
+            </span>
+
+            <h1>{{ page_title }}</h1>
+
+            {% if module == 'processes' %}
+
+            <p>
+                Monitor Windows processes and demonstrate
+                the child process lifecycle.
+            </p>
+
+            {% else %}
+
+            <p>
+                Simulate and compare CPU scheduling algorithms.
+            </p>
+
+            {% endif %}
+
+        </div>
+
+    </header>
+
+    {% if module == 'processes' %}
+
+    <section class="panel module-panel">
+
+        <div class="panel-heading">
+
+            <h3>Child Process Lifecycle</h3>
+
+            <small>
+                Actual Python multiprocessing.
+                Existing Windows processes remain unaffected.
+            </small>
+
+        </div>
+
+        <button class="action"
+                id="run-demo"
+                type="button">
+
+            Create and Run Child Process
+
+        </button>
+
+        <div id="demo-output"
+             class="result"
+             aria-live="polite">
+
+            Run the demonstration to inspect the actual
+            process IDs and completion status.
+
+        </div>
+
+    </section>
+
+    <section class="panel module-panel">
+
+        <div class="panel-heading">
+
+            <h3>Live Windows Process Table</h3>
+
+            <small>
+                Top 20 accessible processes by memory usage.
+                Read-only monitoring.
+            </small>
+
+        </div>
+
+        <button class="action secondary"
+                id="refresh-processes"
+                type="button">
+
+            Refresh Processes
+
+        </button>
+
+        <div class="table-scroll">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>PID</th>
+
+                        <th>Process Name</th>
+
+                        <th>OS Status</th>
+
+                        <th>Memory (%)</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="process-rows"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    {% else %}
+
+    <section class="panel module-panel">
+
+        <div class="panel-heading">
+
+            <h3>Simulation Configuration</h3>
+
+            <small>
+                Each line contains process ID, arrival time,
+                burst time and priority.
+                A smaller priority number has higher priority.
+            </small>
+
+        </div>
+
+        <form id="scheduler-form">
+
+            <div class="input-grid">
+
+                <label>
+
+                    Process Information
+
+                    <textarea id="jobs"
+                              rows="5"
+                              required>P1,0,5,2
+P2,1,3,1
+P3,2,8,3
+P4,3,2,1</textarea>
+
+                </label>
+
+                <div>
+
+                    <label>
+
+                        Scheduling Algorithm
+
+                        <select id="algorithm">
+
+                            <option value="FCFS">
+                                FCFS
+                            </option>
+
+                            <option value="SJF">
+                                SJF
+                            </option>
+
+                            <option value="SRTF">
+                                SRTF
+                            </option>
+
+                            <option value="Priority">
+                                Priority
+                            </option>
+
+                            <option value="Round Robin">
+                                Round Robin
+                            </option>
+
+                        </select>
+
+                    </label>
+
+                    <label>
+
+                        Round Robin Time Quantum
+
+                        <input id="quantum"
+                               type="number"
+                               min="1"
+                               max="100"
+                               value="2"
+                               required>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+            <button class="action"
+                    type="submit">
+
+                Run Simulation
+
+            </button>
+
+        </form>
+
+        <div id="schedule-error"
+             role="alert">
+        </div>
+
+    </section>
+
+    <section id="schedule-results" hidden>
+
+        <section class="metrics"
+                 id="schedule-metrics">
+        </section>
+
+        <section class="panel module-panel">
+
+            <div class="panel-heading">
+
+                <h3>Gantt Chart</h3>
+
+                <small>
+                    Simulated execution timeline
+                </small>
+
+            </div>
+
+            <div class="table-scroll">
+
+                <div id="gantt"
+                     class="gantt">
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="panel module-panel">
+
+            <div class="panel-heading">
+
+                <h3>Scheduling Results</h3>
+
+                <small>
+                    Turnaround = Completion minus Arrival.
+                    Waiting = Turnaround minus Burst.
+                    Response = First execution minus Arrival.
+                </small>
+
+            </div>
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>PID</th>
+
+                            <th>Arrival</th>
+
+                            <th>Burst</th>
+
+                            <th>Priority</th>
+
+                            <th>Completion</th>
+
+                            <th>Turnaround</th>
+
+                            <th>Waiting</th>
+
+                            <th>Response</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="schedule-rows"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </section>
+
+    {% endif %}
+
+    <footer>
+
+        SmartOS | Intelligent Operating System Simulator
+        and Resource Manager
+
+    </footer>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/os_modules.js') }}">
+</script>
+
+</body>
+
+</html>

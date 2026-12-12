@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>SmartOS | {{ config.title }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/os_modules.css') }}">
+
+</head>
+
+<body data-lab="{{ module_name }}">
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="logo">S</div>
+
+        <div>
+            <h2>SmartOS</h2>
+            <small>Operating System Simulator</small>
+        </div>
+
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    {% include 'navigation.html' %}
+
+    <div class="sidebar-footer">
+
+        <span class="status-dot"></span>
+
+        Local Environment
+
+        <small>Operating Systems | Fall 2026</small>
+
+    </div>
+
+</aside>
+
+<main class="main-content">
+
+    <header class="topbar">
+
+        <div>
+
+            <span class="eyebrow">
+                SMARTOS / OS LABORATORY
+            </span>
+
+            <h1>{{ config.title }}</h1>
+
+            <p>{{ config.description }}</p>
+
+        </div>
+
+    </header>
+
+    <section class="panel module-panel">
+
+        <div class="panel-heading">
+
+            <h3>Module Configuration</h3>
+
+            <small>
+                Enter your values and execute the operation.
+            </small>
+
+        </div>
+
+        <form id="lab-form">
+
+            <div class="lab-inputs">
+
+                {% for item in config.fields %}
+
+                <label>
+
+                    {{ item.label }}
+
+                    {% if item.options %}
+
+                    <select name="{{ item.name }}">
+
+                        {% for option in item.options %}
+
+                        <option value="{{ option }}"
+                            {% if option == item.value %}selected{% endif %}>
+
+                            {{ option }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    {% elif item.kind == 'textarea' %}
+
+                    <textarea name="{{ item.name }}"
+                              rows="5">{{ item.value }}</textarea>
+
+                    {% else %}
+
+                    <input type="text"
+                           name="{{ item.name }}"
+                           value="{{ item.value }}">
+
+                    {% endif %}
+
+                </label>
+
+                {% endfor %}
+
+            </div>
+
+            <button type="submit"
+                    id="execute-button"
+                    class="action">
+
+                Execute Module
+
+            </button>
+
+            <button type="reset"
+                    class="action secondary">
+
+                Reset Inputs
+
+            </button>
+
+            {% if module_name == 'deadlock-management' %}
+
+            <a href="/lab/deadlock-prevention"
+               class="action secondary">
+
+                Deadlock Prevention Demo
+
+            </a>
+
+            {% endif %}
+
+            {% if module_name == 'deadlock-prevention' %}
+
+            <a href="/lab/deadlock-management"
+               class="action secondary">
+
+                Back to Deadlock Analysis
+
+            </a>
+
+            {% endif %}
+
+        </form>
+
+        <div id="lab-error" role="alert"></div>
+
+    </section>
+
+    <section id="lab-results" hidden>
+
+        <div class="section-heading">
+
+            <h2>Execution Results</h2>
+
+            <small id="execution-time"></small>
+
+        </div>
+
+        <div id="lab-summary" class="metrics"></div>
+
+        <div id="lab-tables"></div>
+
+    </section>
+
+    <footer>
+
+        SmartOS | Intelligent Operating System Simulator
+        and Resource Manager
+
+    </footer>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/lab.js') }}">
+</script>
+
+</body>
+</html>

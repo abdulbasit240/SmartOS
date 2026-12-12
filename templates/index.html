@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SmartOS | Resource Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="logo">S</div>
+
+        <div>
+            <h2>SmartOS</h2>
+            <small>Operating System Simulator</small>
+        </div>
+
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    {% include 'navigation.html' %}
+
+    <div class="sidebar-footer">
+
+        <span class="status-dot"></span>
+
+        Local Environment
+
+        <small>Operating Systems | Fall 2026</small>
+
+    </div>
+
+</aside>
+
+<main class="main-content">
+
+    <header class="topbar">
+
+        <div>
+
+            <span class="eyebrow">SMARTOS / OVERVIEW</span>
+
+            <h1>System Overview</h1>
+
+            <p>Monitor and manage operating system resources.</p>
+
+        </div>
+
+        <div class="live-status" id="connection">
+
+            Connecting...
+
+        </div>
+
+    </header>
+
+    <section class="welcome">
+
+        <div>
+
+            <span class="eyebrow">
+                INTELLIGENT RESOURCE MANAGEMENT
+            </span>
+
+            <h2>Welcome to SmartOS</h2>
+
+            <p>
+                Explore operating system concepts and monitor
+                your Windows resources in real time.
+            </p>
+
+        </div>
+
+        <div class="version">V 1.0</div>
+
+    </section>
+
+    <div class="section-heading">
+
+        <h2>Resource Monitoring</h2>
+
+        <small id="updated">
+
+            Connecting to system...
+
+        </small>
+
+    </div>
+
+    <section class="metrics">
+
+        <article class="metric">
+
+            <span class="metric-label">
+                CPU Utilization
+            </span>
+
+            <h2 id="cpu">--%</h2>
+
+            <div class="progress">
+
+                <div id="cpu-bar" class="fill blue"></div>
+
+            </div>
+
+            <small id="cores">Loading...</small>
+
+        </article>
+
+        <article class="metric">
+
+            <span class="metric-label">
+                Memory Utilization
+            </span>
+
+            <h2 id="ram">--%</h2>
+
+            <div class="progress">
+
+                <div id="ram-bar" class="fill purple"></div>
+
+            </div>
+
+            <small id="ram-details">Loading...</small>
+
+        </article>
+
+        <article class="metric">
+
+            <span class="metric-label">
+                Disk Utilization
+            </span>
+
+            <h2 id="disk">--%</h2>
+
+            <div class="progress">
+
+                <div id="disk-bar" class="fill orange"></div>
+
+            </div>
+
+            <small id="disk-details">Loading...</small>
+
+        </article>
+
+        <article class="metric">
+
+            <span class="metric-label">
+                Active Processes
+            </span>
+
+            <h2 id="processes">--</h2>
+
+            <small>Running system processes</small>
+
+        </article>
+
+    </section>
+
+    <section class="dashboard-grid">
+
+        <article class="panel">
+
+            <div class="panel-heading">
+
+                <h3>CPU Performance</h3>
+
+                <small>Live utilization (%)</small>
+
+            </div>
+
+            <svg id="cpu-chart"
+                 viewBox="0 0 600 240"
+                 role="img"
+                 aria-label="Live CPU utilization chart">
+
+                <g class="chart-grid">
+
+                    <line x1="40" y1="20"
+                          x2="580" y2="20"/>
+
+                    <line x1="40" y1="70"
+                          x2="580" y2="70"/>
+
+                    <line x1="40" y1="120"
+                          x2="580" y2="120"/>
+
+                    <line x1="40" y1="170"
+                          x2="580" y2="170"/>
+
+                    <line x1="40" y1="220"
+                          x2="580" y2="220"/>
+
+                </g>
+
+                <g class="chart-labels">
+
+                    <text x="5" y="25">100</text>
+
+                    <text x="12" y="75">75</text>
+
+                    <text x="12" y="125">50</text>
+
+                    <text x="12" y="175">25</text>
+
+                    <text x="20" y="225">0</text>
+
+                </g>
+
+                <polygon id="chart-area"
+                         fill="#38bdf8"
+                         opacity="0.10"/>
+
+                <polyline id="chart-line"
+                          fill="none"
+                          stroke="#38bdf8"
+                          stroke-width="3"
+                          stroke-linejoin="round"
+                          stroke-linecap="round"/>
+
+            </svg>
+
+        </article>
+
+        <article class="panel">
+
+            <div class="panel-heading">
+
+                <h3>System Information</h3>
+
+                <small>Host environment</small>
+
+            </div>
+
+            <div class="info-row">
+
+                <span>Operating System</span>
+
+                <strong id="system">--</strong>
+
+            </div>
+
+            <div class="info-row">
+
+                <span>Computer Name</span>
+
+                <strong id="hostname">--</strong>
+
+            </div>
+
+            <div class="info-row">
+
+                <span>Logical Processors</span>
+
+                <strong id="logical-cores">--</strong>
+
+            </div>
+
+            <div class="info-row">
+
+                <span>Total Memory</span>
+
+                <strong id="total-memory">--</strong>
+
+            </div>
+
+            <div class="info-row">
+
+                <span>System Boot Time</span>
+
+                <strong id="boot-time">--</strong>
+
+            </div>
+
+            <div class="info-row">
+
+                <span>Backend Engine</span>
+
+                <strong>Python / Flask</strong>
+
+            </div>
+
+        </article>
+
+    </section>
+
+    <footer>
+
+        SmartOS | Intelligent Operating System Simulator
+        and Resource Manager
+
+    </footer>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/script.js') }}">
+</script>
+
+</body>
+
+</html>

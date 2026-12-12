@@ -1,0 +1,28 @@
+<nav>
+
+    {% set links = [
+        ('/', 'Overview'),
+        ('/processes', 'Process Management'),
+        ('/cpu-scheduling', 'CPU Scheduling'),
+        ('/lab/thread-management', 'Thread Management'),
+        ('/lab/ipc', 'Interprocess Communication'),
+        ('/lab/memory-management', 'Memory Management'),
+        ('/lab/page-replacement', 'Page Replacement'),
+        ('/lab/deadlock-management', 'Deadlock Management'),
+        ('/lab/synchronization', 'Synchronization'),
+        ('/lab/disk-scheduling', 'Disk Scheduling'),
+        ('/lab/file-management', 'File Management')
+    ] %}
+
+    {% for path, label in links %}
+
+    <a href="{{ path }}"
+       class="nav-item {{ 'active' if request.path == path or (path == '/lab/deadlock-management' and request.path == '/lab/deadlock-prevention') else '' }}">
+
+        {{ label }}
+
+    </a>
+
+    {% endfor %}
+
+</nav>

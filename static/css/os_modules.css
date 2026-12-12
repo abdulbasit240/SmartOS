@@ -1,0 +1,153 @@
+.nav-item {
+    text-decoration: none;
+}
+
+.module-panel {
+    margin-bottom: 22px;
+}
+
+.action {
+    background: #1679ad;
+    border: 1px solid #38bdf8;
+    color: #ffffff;
+    padding: 11px 17px;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 14px;
+    transition: background .2s ease;
+}
+
+.action:hover {
+    background: #12648f;
+}
+
+.action:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+.action.secondary {
+    background: #20344e;
+    border-color: #35536a;
+}
+
+.result {
+    padding: 18px;
+    background: #0c1423;
+    border-radius: 10px;
+    white-space: pre-line;
+    line-height: 1.8;
+    color: #cbd5e1;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+th {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+td {
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background: #182438;
+}
+
+.input-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+textarea, select, input {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 11px;
+    background: #0c1423;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+}
+
+textarea {
+    resize: vertical;
+    font-family: Consolas, monospace;
+}
+
+.gantt {
+    display: flex;
+    min-width: 100%;
+    padding-bottom: 24px;
+    gap: 2px;
+}
+
+.gantt-cell {
+    min-width: 42px;
+    position: relative;
+    border-radius: 5px;
+    padding: 14px 7px;
+    color: #ffffff;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.gantt-cell small {
+    position: absolute;
+    left: 0;
+    bottom: -22px;
+    color: var(--muted);
+}
+
+.gantt-cell:last-child::after {
+    content: attr(data-end);
+    position: absolute;
+    right: 0;
+    bottom: -22px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+#schedule-error {
+    color: #fca5a5;
+    margin-top: 4px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 800px) {
+
+    .input-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

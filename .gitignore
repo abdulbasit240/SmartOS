@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+.vscode/
+.pytest_cache/
+data/virtual_files/
+*.docx
+*.pdf
+*.zip
+*.log
+Thumbs.db
