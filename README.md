@@ -14,6 +14,31 @@
 SmartOS is an interactive, web-based operating system simulator and resource management application developed using Python and Flask.
 
 The system combines actual Windows resource monitoring with educational simulations of operating system algorithms. It provides a modern dashboard, interactive inputs, performance calculations and practical execution results.
+## Application Preview
+
+### Live System Dashboard
+
+![SmartOS Dashboard](screenshots/dashboard.png)
+
+### Process Management
+
+![Process Management](screenshots/process-management.png)
+
+### CPU Scheduling
+
+![CPU Scheduling](screenshots/cpu-scheduling.png)
+
+### Memory Management
+
+![Memory Management](screenshots/memory-management.png)
+
+### Deadlock Detection
+
+![Deadlock Detection](screenshots/deadlock-detection.png)
+
+### Automated Testing
+
+![Automated Testing](screenshots/automated-testing.png)
 
 ## Key Features
 
