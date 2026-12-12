@@ -1,3 +1,4 @@
+![SmartOS Banner](assets/banner.svg)
 # SmartOS
 
 ### Intelligent Operating System Simulator and Resource Manager
